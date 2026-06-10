@@ -1,0 +1,29 @@
+<div class="w-full bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
+    <app-title title="Mapa de Laboratorios por Estado" label="Laboratorios"></app-title>
+    <p class="text-sm text-gray-500">Este mapa representa cuántos laboratorios hay en cada estado, <strong>un mismo
+            laboratorio puede estar en más de un estado</strong>.</p>
+
+    <strong>De click en un estado para ver los laboratorios:</strong> <br>
+    <strong>Estado seleccionado:</strong> {{ estadoSeleccionado()?.estado || 'Ninguno' }}
+    @if(cargandoLabsPorEstado()){
+    <div class="flex items-center justify-center">
+        <app-skeleton-map />
+    </div>
+    }
+    @else {
+    <div class="w-full flex flex-col lg:flex-row items-center gap-5">
+        <div class="w-full lg:w-1/2">
+            <app-labs-por-estado-chart [datos]="labsPorEstadoDF()" (showLabsPorEstado)="showLabsPorEstado.set($event)"
+                (estadoSeleccionado)="estadoSeleccionado.set($event)" />
+        </div>
+        <div class="w-full lg:w-1/2">
+            @if(showLabsPorEstado()){
+            <app-labs-por-estado-table [labsPorEstado]="estadoSeleccionado()!" [total]="estadoSeleccionado()!.totalLaboratorios" [showRama]="showRama()" />
+            }
+            @else {
+            <app-table-estado-lasb [labsPorEstado]="labsPorEstadoDF()!" [total]="total()" />
+            }
+        </div>
+    </div>
+    }
+</div>

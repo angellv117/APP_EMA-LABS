@@ -1,0 +1,64 @@
+<div class="relative w-full text-left font-sans max-w-80 min-w-80">
+    <!-- Label Estilizado -->
+    <label class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
+        Área
+    </label>
+
+    <!-- Botón Disparador (El "Falso" Select) -->
+    <button type="button" (click)="toggleDropdown()"
+        class="flex items-center justify-between w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-gray-700 shadow-sm transition-all duration-200 hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+        [aria-expanded]="isOpen()" aria-haspopup="listbox">
+
+        <span class="block truncate font-medium">
+            {{ selectedArea() }}
+        </span>
+
+        <!-- Icono de Flecha (SVG Animado) -->
+        <svg class="h-5 w-5 text-gray-400 transition-transform duration-200" [class.rotate-180]="isOpen()"
+            viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+                d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                clip-rule="evenodd" />
+        </svg>
+    </button>
+
+    <!-- Panel Desplegable (Dropdown) -->
+    @if (isOpen()) {
+    <div
+        class="absolute z-50 mt-2 w-full rounded-xl border border-gray-100 bg-white p-2 shadow-xl ring-1 ring-black/5 animate-in fade-in slide-in-from-top-1 duration-150">
+
+        <!-- Buscador Interno -->
+        <div class="relative mb-2 flex items-center">
+            <!-- Icono de lupa -->
+            <svg class="absolute left-3 h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z" />
+            </svg>
+            <input type="text" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+                placeholder="Buscar área..."
+                class="w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pl-9 pr-4 text-sm outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-1 focus:ring-blue-500"
+                (click)="$event.stopPropagation()">
+        </div>
+
+        <!-- Lista de Opciones -->
+        <ul class="max-h-60 overflow-y-auto rounded-lg" role="listbox">
+
+
+            <!-- Opciones Filtradas -->
+            @for (item of filteredAreas(); track $index) {
+            <li (click)="selectOption(item.area)" [class.bg-blue-50]="selectedArea() === item.area"
+                [class.text-blue-600]="selectedArea() === item.area"
+                class="cursor-pointer select-none rounded-lg px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-100">
+                {{ item.area }}
+            </li>
+            } @empty {
+            <!-- Mensaje cuando no hay resultados -->
+            <li class="select-none py-4 text-center text-sm text-gray-400">
+                No se encontraron áreas.
+            </li>
+            }
+        </ul>
+    </div>
+    }
+</div>

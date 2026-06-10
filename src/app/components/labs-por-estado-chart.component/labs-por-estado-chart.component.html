@@ -1,0 +1,15 @@
+<!-- labs-por-estado-geo-chart.component.html -->
+
+@if (cargandoLabsPorEstado()) {
+<app-skeleton-chart />
+} @else {
+
+<div class="w-full h-full p-4 flex items-center justify-center">
+<google-chart
+  [type]="chartType"
+  [data]="chartData()"
+  [options]="options"
+  (select)="onChartSelect($event)">
+</google-chart>
+
+</div>}

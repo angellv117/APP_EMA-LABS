@@ -1,0 +1,62 @@
+<nav class="px-3 py-4 flex flex-col gap-2">
+  @for (option of menuOption; track option.route) {
+    <a
+      [routerLink]="option.route"
+      routerLinkActive="active-link"
+      #rla="routerLinkActive"
+      (click)="ui.closeSideMenu()"
+      class="group relative flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 ease-out border"
+      
+      [class.border-transparent]="!rla.isActive"
+      [class.hover:bg-blue-400/10]="!rla.isActive"
+      
+      [class.bg-blue-600/20]="rla.isActive"
+      [class.border-blue-400/30]="rla.isActive"
+      [class.shadow-lg]="rla.isActive"
+      [class.shadow-blue-900/50]="rla.isActive"
+    >
+      
+      @if (rla.isActive) {
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-400/10 to-transparent"></div>
+      }
+
+      <div
+        class="relative w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0 transition-all duration-300"
+        [class.bg-blue-400]="rla.isActive"
+        [class.text-blue-950]="rla.isActive"
+        [class.shadow-[0_0_12px_rgba(96,165,250,0.5)]]="rla.isActive"
+        
+        [class.bg-blue-800/50]="!rla.isActive"
+        [class.text-blue-400/70]="!rla.isActive"
+        [class.group-hover:text-blue-200]="!rla.isActive"
+      >
+        <i [class]="option.icon + ' text-sm'"></i>
+      </div>
+
+      <div class="relative flex flex-col min-w-0">
+        <span
+          class="text-[13px] font-bold tracking-tight transition-colors duration-300"
+          [class.text-white]="rla.isActive"
+          [class.text-blue-200/60]="!rla.isActive"
+          [class.group-hover:text-blue-50]="!rla.isActive"
+        >
+          {{ option.label }}
+        </span>
+        
+        @if (option.subLabel) {
+          <span
+            class="text-[10px] font-medium leading-tight truncate mt-0.5"
+            [class.text-blue-300]="rla.isActive"
+            [class.text-blue-500/60]="!rla.isActive"
+          >
+            {{ option.subLabel }}
+          </span>
+        }
+      </div>
+
+      @if (rla.isActive) {
+        <div class="ml-auto h-1 w-1 rounded-full bg-white shadow-[0_0_8px_white]"></div>
+      }
+    </a>
+  }
+</nav>

@@ -1,0 +1,7 @@
+@if (rutaActual() === 'calibracion') {
+    <app-calibracion [labSeleccionado]="'calibracion'" />
+} @else if (rutaActual() === 'ensayos') {
+    <app-calibracion [labSeleccionado]="'ensayos'" />
+} @else if (rutaActual() === 'unidades-inspeccion') {
+    <app-calibracion [labSeleccionado]="'unidades-inspeccion'" />
+}

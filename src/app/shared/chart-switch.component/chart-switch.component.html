@@ -1,0 +1,25 @@
+<!-- chart-switch.component.html -->
+
+<div class="inline-flex items-center p-1 bg-gray-100 rounded-2xl shadow-sm">
+
+    <!-- Donut -->
+    <button type="button" (click)="setMode('donut')"
+        class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300"
+        [class.bg-white]="mode() === 'donut'" [class.text-blue-600]="mode() === 'donut'"
+        [class.shadow-md]="mode() === 'donut'" [class.text-gray-500]="mode() !== 'donut'">
+
+        Donut
+
+    </button>
+
+    <!-- Histogram -->
+    <button type="button" (click)="setMode('histogram')"
+        class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300"
+        [class.bg-white]="mode() === 'histogram'" [class.text-blue-600]="mode() === 'histogram'"
+        [class.shadow-md]="mode() === 'histogram'" [class.text-gray-500]="mode() !== 'histogram'">
+
+        Histograma
+
+    </button>
+
+</div>

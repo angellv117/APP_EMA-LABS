@@ -1,0 +1,86 @@
+<div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+
+    <!-- Header -->
+    <div class="p-6 border-b border-gray-100">
+        <ngx-skeleton-loader appearance="line" [theme]="{
+        width: '250px',
+        height: '28px',
+        'border-radius': '14px'
+      }">
+        </ngx-skeleton-loader>
+    </div>
+
+    <!-- Table Header -->
+    <div class="grid grid-cols-4 gap-6 px-6 py-4 bg-gray-50 border-b border-gray-100">
+
+        @for (item of [1,2,3,4]; track item) {
+        <ngx-skeleton-loader appearance="line" [theme]="{
+          height: '16px',
+          'border-radius': '10px'
+        }">
+        </ngx-skeleton-loader>
+        }
+
+    </div>
+
+    <!-- Rows -->
+    @for (row of [1,2,3,4,5,6]; track row) {
+
+    <div class="grid grid-cols-4 gap-6 px-6 py-5 border-b border-gray-50">
+
+        <!-- User -->
+        <div class="flex items-center gap-3">
+
+            <ngx-skeleton-loader appearance="circle" [theme]="{
+            width: '48px',
+            height: '48px'
+          }">
+            </ngx-skeleton-loader>
+
+            <div class="flex-1 space-y-2">
+
+                <ngx-skeleton-loader appearance="line" [theme]="{
+              width: '80%',
+              height: '16px'
+            }">
+                </ngx-skeleton-loader>
+
+                <ngx-skeleton-loader appearance="line" [theme]="{
+              width: '50%',
+              height: '12px'
+            }">
+                </ngx-skeleton-loader>
+
+            </div>
+
+        </div>
+
+        <!-- Columns -->
+        @for (item of [1,2]; track item) {
+
+        <div class="pt-2">
+            <ngx-skeleton-loader appearance="line" [theme]="{
+              height: '16px'
+            }">
+            </ngx-skeleton-loader>
+        </div>
+
+        }
+
+        <!-- Button -->
+        <div class="flex justify-end">
+
+            <ngx-skeleton-loader appearance="line" [theme]="{
+            width: '100px',
+            height: '40px',
+            'border-radius': '16px'
+          }">
+            </ngx-skeleton-loader>
+
+        </div>
+
+    </div>
+
+    }
+
+</div>

@@ -1,0 +1,29 @@
+<div class="space-y-10">
+
+    @for (group of chartGroups(); track $index) {
+
+    <div class="w-full">
+
+        <div class="mb-4">
+            <h3 class="text-sm font-semibold text-gray-700">
+                Histograma {{ $index + 1 }}
+            </h3>
+        </div>
+
+        <apx-chart
+            [series]="getSeries(group)"
+            [chart]="getChart(group)"
+            [plotOptions]="plotOptions()"
+            [dataLabels]="dataLabels()"
+            [xaxis]="xaxis()"
+            [yaxis]="yaxis()"
+            [grid]="grid()"
+            [tooltip]="tooltip()"
+            [colors]="colors">
+        </apx-chart>
+
+    </div>
+
+    }
+
+</div>

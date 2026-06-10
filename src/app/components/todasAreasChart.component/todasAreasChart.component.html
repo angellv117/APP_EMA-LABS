@@ -1,0 +1,35 @@
+<div class="w-full bg-white rounded-3xl shadow-xl p-6 border border-gray-100">
+
+    <div class="flex items-center justify-between">
+        <div>
+            <app-title title="Distribución por Magnitud" label="Laboratorios"></app-title>
+            <p class="text-sm text-gray-500">Este gráfico representa cuántos laboratorios hay en cada magnitud, <strong>un mismo laboratorio puede estar en más de una magnitud</strong>.</p>
+        </div>
+        <app-chart-switch (grafico)="tipoGrafico.set($event)"></app-chart-switch>
+    </div>
+    @if(cargandoLabsPorArea()){
+    <app-skeleton-chart />
+    } @else {
+
+
+    @switch (tipoGrafico()) {
+    @case ('donut') {
+    <app-donut-chart [data]="labsPorArea()" (onClick)="onLabSeleccionado($event)"></app-donut-chart>
+    }
+    @case ('histogram') {
+    <app-histogram-chart [data]="labsPorArea()" (onClick)="onLabSeleccionado($event)"></app-histogram-chart>
+    }
+    }
+    }
+</div>
+
+<app-modal
+  [open]="modalOpen()"
+  [title]="'Laboratorios con magnitud ' + (showRama() ? (labSeleccionado() ? labSeleccionado()!.laboratorio[0].area : '') + ' - ' + (labSeleccionado() ? labSeleccionado()!.laboratorio[0].rama : '') : (labSeleccionado() ? labSeleccionado()!.etiqueta : ''))"
+  (closed)="modalOpen.set(false)"
+>
+    <div class="mt-6">
+        <app-labs-por-area-table [cargandoLabsPorArea]="cargandoLabsPorArea()" [labsPorArea]="labSeleccionado() ? [labSeleccionado()!] : []" [showRama]="showRama()" />
+    </div>
+
+</app-modal>

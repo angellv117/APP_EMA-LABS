@@ -1,0 +1,60 @@
+<div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6 border-b border-gray-100">
+
+        <div class="space-y-3">
+
+            <ngx-skeleton-loader appearance="line" [theme]="{
+          width: '220px',
+          height: '28px'
+        }">
+            </ngx-skeleton-loader>
+
+            <ngx-skeleton-loader appearance="line" [theme]="{
+          width: '320px',
+          height: '14px'
+        }">
+            </ngx-skeleton-loader>
+
+        </div>
+
+        <ngx-skeleton-loader appearance="line" [theme]="{
+        width: '130px',
+        height: '42px',
+        'border-radius': '18px'
+      }">
+        </ngx-skeleton-loader>
+
+    </div>
+
+    <!-- Fake map -->
+    <div class="relative h-[500px] bg-gray-50 flex items-center justify-center">
+
+        <!-- Central map -->
+        <ngx-skeleton-loader appearance="square" [theme]="{
+        width: '90%',
+        height: '85%',
+        'border-radius': '32px'
+      }">
+        </ngx-skeleton-loader>
+
+        <!-- Floating stats -->
+        <div class="absolute top-8 left-8 space-y-4">
+
+            @for (item of [1,2,3]; track item) {
+
+            <ngx-skeleton-loader appearance="line" [theme]="{
+            width: '160px',
+            height: '50px',
+            'border-radius': '18px'
+          }">
+            </ngx-skeleton-loader>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>

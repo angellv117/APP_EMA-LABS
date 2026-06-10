@@ -1,0 +1,106 @@
+@if (open()) {
+
+<div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+
+    <div class="w-full max-w-lg overflow-hidden rounded-3xl border bg-white shadow-2xl animate-in zoom-in-95 duration-200"
+        [class]="containerClasses()">
+
+        <!-- Header -->
+        <div class="flex items-start justify-between border-b border-gray-100 p-6">
+
+            <div class="flex items-center gap-4">
+
+                <!-- Icon -->
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl shadow-md"
+                    [class]="iconContainerClasses()">
+
+                    @switch (type()) {
+
+                    @case ('info') {
+
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M13 16h-1v-4h-1m1-4h.01M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                    </svg>
+
+                    }
+
+                    @case ('warning') {
+
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 9v4m0 4h.01M10.29 3.86l-8 14A1 1 0 003.16 19h17.68a1 1 0 00.87-1.5l-8-14a1 1 0 00-1.74 0z" />
+                    </svg>
+
+                    }
+
+                    @case ('danger') {
+
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+
+                    }
+
+                    }
+
+                </div>
+
+                <!-- Title -->
+                <div>
+
+                    <h2 class="text-2xl font-bold text-gray-900">
+                        {{ title() }}
+                    </h2>
+
+                    <p class="mt-1 text-sm text-gray-500">
+                        Notificación del sistema
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Close -->
+            <button class="flex h-10 w-10 items-center justify-center rounded-xl transition hover:bg-gray-100"
+                (click)="closeModal()">
+
+                <svg class="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <!-- Body -->
+        <div class="p-6">
+
+            <p class="text-base leading-relaxed text-gray-700">
+                {{ message() }}
+            </p>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="flex justify-end px-6 pb-6">
+
+            <button
+                class="rounded-2xl px-6 py-3 font-semibold text-white shadow-lg transition duration-200 hover:scale-[1.02] active:scale-95"
+                [class]="buttonClasses()" (click)="closeModal()">
+
+                Cerrar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+}

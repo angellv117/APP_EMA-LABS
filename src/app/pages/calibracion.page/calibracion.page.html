@@ -1,0 +1,96 @@
+@if(cargandoAreas()){
+<div class="flex items-center justify-center">
+    <app-cargando> </app-cargando>
+</div>
+}
+@else {
+<div class=" text-slate-800 mt-5">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="text-2xl uppercase tracking-[0.25em] text-blue-600">
+                Análisis de laboratorios acreditados
+            </h2>
+
+            <p class="text-sm font-bold text-slate-900">
+                Vista de laboratorios acreditados ({{areaSeleccionada()}})
+            </p>
+        </div>
+        <app-area-select [areas]="areasEma()" (areaChange)="areaSeleccionada.set($event)"
+            [disabled]="cargandoLabsPorEstadoYArea()"></app-area-select>
+        <button class="btn btn-primary" [disabled]="descargandoReporte()" (click)="descargarReporte()">
+
+            @if (descargandoReporte()) {
+            <span class="loading loading-spinner loading-sm"></span>
+            Generando...
+            } @else {
+            Descargar Word
+            }
+
+        </button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4">
+
+        <app-stat-card title="" [value]="totalLabs()" description="Laboratorios en el país" color="primary"
+            [cargando]="cargandoTotales()" />
+        <app-stat-card title="" [value]="totalAcreditaciones()" description="Acreditaciones en el país" color="primary"
+            [cargando]="cargandoTotales()" />
+        <app-stat-card title="" [value]="totalAreas()" description="Áreas" color="primary"
+            [cargando]="cargandoTotales()" />
+
+    </div>
+
+
+    @if(areaSeleccionada() === 'Todos'){
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-1 gap-4">
+        <div>
+            <!-- #region Laboratorios por Área -->
+            <app-todas-areas-chart [cargandoLabsPorArea]="cargandoLabsPorEstadoYArea()"
+                [labsPorArea]="labsPorEstadoYArea().porArea" />
+        </div>
+
+        <div>
+            <!-- #region Laboratorios por Estado -->
+            <app-todas-areas-map [cargandoLabsPorEstado]="cargandoLabsPorEstadoYArea()"
+                [labsPorEstado]="labsPorEstadoYArea().porEstado" />
+        </div>
+
+    </div>
+
+    <div class="w-full bg-white rounded-3xl shadow-xl p-6 border border-gray-100"> <app-title
+            title="Tabla de Laboratorios por Magnitud" label="Laboratorios"></app-title>
+        <p class="text-sm text-gray-500">Esta tabla representa cuántos laboratorios hay en cada magnitud, <strong>un
+                mismo laboratorio puede estar en más de una magnitud</strong>.</p>
+
+        <app-labs-por-area-table [cargandoLabsPorArea]="cargandoLabsPorEstadoYArea()"
+            [labsPorArea]="labsPorEstadoYArea().porArea" [typeLab]="labSeleccionado()" />
+    </div>
+    }
+    @else {
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-1 gap-4">
+        <div>
+            <!-- #region Laboratorios por Área -->
+            <app-todas-areas-chart [cargandoLabsPorArea]="cargandoRamas()" [labsPorArea]="labsPorEstadoYRama().porRama"
+                [showRama]="true" />
+        </div>
+
+        <div>
+            <!-- #region Laboratorios por Estado -->
+            <app-todas-areas-map [cargandoLabsPorEstado]="cargandoRamas()"
+                [labsPorEstado]="labsPorEstadoYRama().porEstado" [showRama]="true" />
+        </div>
+
+    </div>
+
+    <div class="w-full bg-white rounded-3xl shadow-xl p-6 border border-gray-100"> <app-title
+            title="Tabla de Laboratorios por Magnitud" label="Laboratorios"></app-title>
+        <p class="text-sm text-gray-500">Esta tabla representa cuántos laboratorios hay en cada magnitud, <strong>un
+                mismo laboratorio puede estar en más de una magnitud</strong>.</p>
+
+        <app-labs-por-area-table [cargandoLabsPorArea]="cargandoRamas()" [labsPorArea]="labsPorEstadoYRama().porRama"
+            [showRama]="true" [typeLab]="labSeleccionado()" />
+    </div>
+    }
+</div>
+}

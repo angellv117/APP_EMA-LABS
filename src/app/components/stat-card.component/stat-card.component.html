@@ -1,0 +1,82 @@
+@if (cargando()) {
+
+<div
+    class="bg-base-100 rounded-2xl border border-base-300 shadow-md p-5">
+
+    <div class="flex items-start justify-between gap-4">
+
+        <div class="flex-1">
+
+            <div class="skeleton h-4 w-24 mb-3"></div>
+
+            <div class="skeleton h-10 w-32 mb-3"></div>
+
+            <div class="skeleton h-4 w-48"></div>
+
+        </div>
+
+        <div class="skeleton w-14 h-14 rounded-2xl"></div>
+
+    </div>
+
+</div>
+
+}
+@else {
+
+<div
+    class="bg-base-100 rounded-2xl border border-base-300 shadow-md hover:shadow-xl transition-all duration-300 p-5">
+
+    <div class="flex items-start justify-between gap-4">
+
+        <div>
+
+            <p class="text-sm text-base-content/60 font-medium">
+                {{ title() }}
+            </p>
+
+            <h2
+                class="text-4xl font-bold mt-2"
+                [class]="textColorClass()">
+
+                {{ value() }}
+
+            </h2>
+
+            @if (description()) {
+
+            <p class="text-sm text-base-content/60 mt-2">
+                {{ description() }}
+            </p>
+
+            }
+
+        </div>
+
+        <div
+            class="w-14 h-14 rounded-2xl flex items-center justify-center"
+            [class]="bgColorClass()">
+
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                class="w-7 h-7"
+                [class]="textColorClass()">
+
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13 7H7v10h10V11m-5-8l5 5m-5-5v5h5" />
+
+            </svg>
+
+        </div>
+
+    </div>
+
+</div>
+
+}
